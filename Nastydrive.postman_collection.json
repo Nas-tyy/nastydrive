@@ -1,0 +1,253 @@
+{
+  "info": {
+    "name": "Nastydrive MVP",
+    "_postman_id": "67890",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"phone\": \"+33100000001\", \"password\": \"pass123\" }"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"phone\": \"+33100000001\", \"password\": \"pass123\" }"
+        }
+      }
+    },
+    {
+      "name": "Estimate Ride",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/rides/estimate",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rides",
+            "estimate"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"pickup\": {\"lat\":48.8566,\"lng\":2.3522}, \"dropoff\": {\"lat\":48.8600,\"lng\":2.3410} }"
+        }
+      }
+    },
+    {
+      "name": "Request Ride",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/rides/request",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rides",
+            "request"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"pickup\": {\"lat\":48.8566,\"lng\":2.3522}, \"dropoff\": {\"lat\":48.8600,\"lng\":2.3410}, \"passengerId\":\"user1\" }"
+        }
+      }
+    },
+    {
+      "name": "Cancel Ride",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/rides/cancel",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rides",
+            "cancel"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"rideId\":\"ride123\" }"
+        }
+      }
+    },
+    {
+      "name": "Accept Ride",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/rides/accept",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rides",
+            "accept"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"rideId\":\"ride123\" }"
+        }
+      }
+    },
+    {
+      "name": "Stripe PaymentIntent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/payments/create-intent",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "payments",
+            "create-intent"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"rideId\":\"ride123\",\"amount\":12.5 }"
+        }
+      }
+    },
+    {
+      "name": "Find Driver",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/match/find-driver",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "match",
+            "find-driver"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"pickup\": {\"lat\":48.8566,\"lng\":2.3522}, \"category\":\"eco\" }"
+        }
+      }
+    }
+  ]
+}
